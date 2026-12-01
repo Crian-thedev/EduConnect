@@ -1,0 +1,1218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduConnect | Student Portal</title>
+
+<style>
+:root{
+  --bg:#f4f1ff;
+  --panel:#fff;
+  --primary:#7655d9;
+  --primary-dark:#5d3fba;
+  --text:#28233a;
+  --muted:#817b91;
+  --border:#e8e2f5;
+  --soft:#eee8ff;
+  --green:#1c9b69;
+  --red:#dc5555;
+  --shadow:0 5px 20px rgba(57,36,100,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.2s;
+}
+body.dark{
+  --bg:#171421;
+  --panel:#242033;
+  --text:#f4f0ff;
+  --muted:#aaa2bd;
+  --border:#39334c;
+  --soft:#352b50;
+  --shadow:0 5px 20px rgba(0,0,0,.2);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+#loginScreen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.login-card{
+  width:100%;
+  max-width:390px;
+  background:var(--panel);
+  padding:32px;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+.logo{
+  font-size:30px;
+  font-weight:bold;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+.login-card p{color:var(--muted)}
+.login-card input{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
+}
+.primary-btn{
+  background:var(--primary);
+  color:white;
+  border:0;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:bold;
+}
+.primary-btn:hover{background:var(--primary-dark)}
+.full{width:100%;margin-top:10px}
+.error{color:var(--red);font-size:13px;min-height:18px}
+
+#app{display:none;min-height:100vh}
+.sidebar{
+  width:245px;
+  background:var(--panel);
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  padding:22px 14px;
+  overflow-y:auto;
+  border-right:1px solid var(--border);
+}
+.brand{
+  font-size:23px;
+  font-weight:bold;
+  color:var(--primary);
+  padding:8px 12px 22px;
+}
+.nav-label{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:bold;
+  padding:15px 12px 7px;
+  text-transform:uppercase;
+}
+.nav-btn{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:11px 13px;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  border-radius:9px;
+  margin:3px 0;
+}
+.nav-btn:hover,.nav-btn.active{
+  background:var(--soft);
+  color:var(--primary);
+  font-weight:bold;
+}
+.main{
+  margin-left:245px;
+  padding:25px;
+  min-height:100vh;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+.topbar h2{margin:0;font-size:22px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:10px;
+}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:27px;margin:0 0 8px}
+.subtitle{color:var(--muted);margin:0 0 22px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;
+  margin-bottom:20px;
+}
+.card{
+  background:var(--panel);
+  padding:20px;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+.stat{
+  font-size:29px;
+  font-weight:bold;
+  color:var(--primary);
+  margin-top:10px;
+}
+.muted{color:var(--muted)}
+.card h3{margin:0 0 10px}
+.section-title{margin:24px 0 13px}
+.table-wrap{
+  overflow-x:auto;
+  background:var(--panel);
+  border-radius:14px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:550px;
+}
+th,td{
+  padding:14px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+th{
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+}
+tr:last-child td{border-bottom:0}
+input,select,textarea{
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px;
+  max-width:100%;
+}
+.form-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.form-row input,.form-row select{
+  flex:1;
+  min-width:140px;
+}
+.small-btn{
+  padding:8px 11px;
+  border:0;
+  border-radius:8px;
+  background:var(--soft);
+  color:var(--primary);
+  font-weight:bold;
+}
+.danger{background:#ffe7e7;color:#bd3d3d}
+.success{color:var(--green)}
+.subject-card{border-left:4px solid var(--primary)}
+.tag{
+  display:inline-block;
+  background:var(--soft);
+  color:var(--primary);
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.profile{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.avatar{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  background:var(--soft);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  overflow:hidden;
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.progress{
+  height:9px;
+  background:var(--soft);
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress span{
+  display:block;
+  height:100%;
+  background:var(--primary);
+}
+.mobile-menu{display:none}
+.notice{
+  padding:13px;
+  background:var(--soft);
+  border-radius:10px;
+  color:var(--primary);
+  margin:12px 0;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:10;
+}
+.modal-box{
+  background:var(--panel);
+  padding:24px;
+  border-radius:16px;
+  width:100%;
+  max-width:420px;
+}
+.modal-box input{width:100%;margin:7px 0}
+
+@media(max-width:800px){
+  .sidebar{
+    width:230px;
+    z-index:5;
+    transform:translateX(-100%);
+    transition:.2s;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .main{
+    margin-left:0;
+    padding:17px;
+  }
+  .mobile-menu{display:inline-block}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="logo">✦ EduConnect</div>
+    <p>Your student portal</p>
+
+    <form id="loginForm">
+      <input id="username" placeholder="Username" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button class="primary-btn full" type="submit">Login</button>
+      <div class="error" id="loginError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">✦ EduConnect</div>
+
+    <div class="nav-label">Main</div>
+    <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+    <button class="nav-btn" data-page="profile">♙ Student Profile</button>
+    <button class="nav-btn" data-page="subjects">▤ Subjects</button>
+    <button class="nav-btn" data-page="assignments">📝 Assignments</button>
+
+    <div class="nav-label">Academics</div>
+    <button class="nav-btn" data-page="students">♧ Students</button>
+    <button class="nav-btn" data-page="grades">▥ Grades</button>
+    <button class="nav-btn" data-page="analytics">▧ Grade Analytics</button>
+    <button class="nav-btn" data-page="attendance">✓ Attendance</button>
+    <button class="nav-btn" data-page="schedule">◷ Class Schedule</button>
+
+    <div class="nav-label">Information</div>
+    <button class="nav-btn" data-page="announcements">◉ Announcements</button>
+    <button class="nav-btn" data-page="calendar">▦ School Calendar</button>
+    <button class="nav-btn" data-page="about">♡ About Us</button>
+
+    <div class="nav-label">Settings</div>
+    <button class="nav-btn" data-page="settings">⚙ Account Settings</button>
+    <button class="nav-btn" id="adminNav" data-page="admin" style="display:none">
+      ♛ Admin Dashboard
+    </button>
+    <button class="nav-btn" onclick="logout()">↪ Logout</button>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button>
+        <h2 id="pageHeading">Dashboard</h2>
+      </div>
+      <div class="top-actions">
+        <span id="headerName">Espina 👑</span>
+        <button class="icon-btn" onclick="toggleDark()">☾</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <h1>Welcome back, <span id="welcomeName">Espina</span>! 👑</h1>
+      <p class="subtitle">Here's what's happening in your classroom today.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="muted">Total Students</div>
+          <div class="stat" id="dashStudents">4</div>
+        </div>
+        <div class="card">
+          <div class="muted">Subjects</div>
+          <div class="stat">7</div>
+        </div>
+        <div class="card">
+          <div class="muted">Assignments</div>
+          <div class="stat" id="dashAssignments">0</div>
+        </div>
+        <div class="card">
+          <div class="muted">Class Average</div>
+          <div class="stat" id="dashAverage">0%</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Overview</h3>
+        <p class="muted">
+          Keep track of your subjects, grades, assignments, and classroom
+          activities in one place.
+        </p>
+        <button class="primary-btn" onclick="showPage('grades')">View Grades</button>
+      </div>
+
+      <h2 class="section-title">Top Students</h2>
+      <div class="card" id="topStudents"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="profile">
+      <h1>Student Profile</h1>
+      <p class="subtitle">Your student information.</p>
+
+      <div class="card profile">
+        <div class="avatar" id="profileAvatar">👤</div>
+        <div>
+          <h2 id="profileDisplayName">Espina 👑</h2>
+          <span class="tag">Team Leader</span>
+          <p class="muted">Grade 9 · Group 3</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:16px">
+        <div class="card"><div class="muted">Grade Level</div><h3>Grade 9</h3></div>
+        <div class="card"><div class="muted">Group</div><h3>Group 3</h3></div>
+        <div class="card"><div class="muted">Role</div><h3>Team Leader 👑</h3></div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="page" id="subjects">
+      <h1>Subjects</h1>
+      <p class="subtitle">Your Grade 9 subjects and teachers.</p>
+      <div class="form-row">
+        <input id="subjectSearch" placeholder="Search subjects..." oninput="renderSubjects()">
+      </div>
+      <div class="grid" id="subjectList"></div>
+    </section>
+
+    <!-- ASSIGNMENTS -->
+    <section class="page" id="assignments">
+      <h1>Assignments</h1>
+      <p class="subtitle">Manage your school tasks.</p>
+
+      <div class="card">
+        <h3>Add Assignment</h3>
+        <div class="form-row">
+          <input id="assignmentTitle" placeholder="Assignment title">
+          <input id="assignmentSubject" placeholder="Subject">
+          <input id="assignmentDue" type="date">
+          <button class="primary-btn" onclick="addAssignment()">Add</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Your Tasks</h2>
+      <div id="assignmentList"></div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="page" id="students">
+      <h1>Students</h1>
+      <p class="subtitle">Class directory.</p>
+
+      <input id="studentSearch" placeholder="Search students..." oninput="renderStudents()">
+
+      <div class="table-wrap" style="margin-top:15px">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Average</th>
+              <th>Attendance</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GRADES -->
+    <section class="page" id="grades">
+      <h1>Grades</h1>
+      <p class="subtitle">Student academic performance.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Term 1</th>
+              <th>Term 2</th>
+              <th>Term 3</th>
+              <th>Average</th>
+            </tr>
+          </thead>
+          <tbody id="gradesTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="page" id="analytics">
+      <h1>Grade Analytics</h1>
+      <p class="subtitle">Class performance and rankings.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="muted">Class Average</div>
+          <div class="stat" id="classAverage">0%</div>
+        </div>
+        <div class="card">
+          <div class="muted">Highest Average</div>
+          <div class="stat" id="highestAverage">0%</div>
+        </div>
+        <div class="card">
+          <div class="muted">Lowest Average</div>
+          <div class="stat" id="lowestAverage">0%</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Student Rankings</h3>
+        <div id="rankingList"></div>
+      </div>
+
+      <h2 class="section-title">Term Averages</h2>
+      <div class="card" id="subjectAverages"></div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="page" id="attendance">
+      <h1>Attendance</h1>
+      <p class="subtitle">Class attendance records.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Present</th>
+              <th>Absent</th>
+              <th>Attendance Rate</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="page" id="schedule">
+      <h1>Class Schedule</h1>
+      <p class="subtitle">Your weekly classroom timetable.</p>
+      <div class="notice">Coming Soon — the class schedule feature is being prepared.</div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="page" id="announcements">
+      <h1>Announcements</h1>
+      <p class="subtitle">School and classroom updates.</p>
+      <div class="notice">Coming Soon — announcements will appear here.</div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="page" id="calendar">
+      <h1>School Calendar</h1>
+      <p class="subtitle">Important school dates and events.</p>
+      <div class="notice">Coming Soon — the school calendar is being prepared.</div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="page" id="about">
+      <h1>About Us</h1>
+      <p class="subtitle">Get to know the people behind EduConnect.</p>
+
+      <div class="card">
+        <h2>Welcome to EduConnect!</h2>
+        <p class="muted">
+          EduConnect is a student portal designed to help students keep track
+          of their academic progress, subjects, assignments, grades, and
+          classroom information.
+        </p>
+      </div>
+
+      <h2 class="section-title">Our Team</h2>
+      <div class="card">
+        <div class="profile">
+          <div class="avatar">👑</div>
+          <div>
+            <h3>Espina 👑</h3>
+            <p class="muted">Team Leader</p>
+            <span class="tag">Leader</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Members of Group 3</h2>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="settings">
+      <h1>Account Settings</h1>
+      <p class="subtitle">Manage your account information.</p>
+
+      <div class="card">
+        <h3>Edit Profile</h3>
+
+        <label>Name</label><br>
+        <input id="editName" placeholder="Your name"><br><br>
+
+        <label>Section</label><br>
+        <input id="editSection" placeholder="Your section"><br><br>
+
+        <label>Profile Picture</label><br>
+        <input type="file" id="photoInput" accept="image/*"><br><br>
+
+        <button class="primary-btn" onclick="saveProfile()">Save Profile</button>
+      </div>
+
+      <div class="card" style="margin-top:15px">
+        <h3>Change Password</h3>
+        <input id="newPassword" type="password" placeholder="New password">
+        <button class="primary-btn" onclick="changePassword()">Update Password</button>
+        <p class="muted" style="font-size:12px">
+          This demo stores the password in your browser. It is not secure authentication.
+        </p>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="page" id="admin">
+      <h1>Admin Dashboard</h1>
+      <p class="subtitle">Manage the demo classroom portal.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="muted">Total Students</div>
+          <div class="stat" id="adminStudents">0</div>
+        </div>
+        <div class="card">
+          <div class="muted">Assignments</div>
+          <div class="stat" id="adminAssignments">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Add Student</h3>
+        <div class="form-row">
+          <input id="newStudentName" placeholder="Student name">
+          <button class="primary-btn" onclick="addStudent()">Add Student</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Manage Students</h2>
+      <div id="adminStudentList"></div>
+
+      <h2 class="section-title">Assignment Monitoring</h2>
+      <div id="adminAssignmentList"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- STUDENT MODAL -->
+<div class="modal" id="studentModal">
+  <div class="modal-box">
+    <h2 id="modalStudentName">Student</h2>
+    <div id="modalStudentInfo"></div>
+    <button class="primary-btn full" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function loadData(key,fallback){
+  try{
+    const saved=localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  }catch(e){
+    return fallback;
+  }
+}
+
+function saveData(key,value){
+  localStorage.setItem(key,JSON.stringify(value));
+}
+
+let profile=loadData("eduProfile",{
+  name:"Espina",
+  section:"Grade 9",
+  photo:""
+});
+
+let assignments=loadData("eduAssignments",[]);
+
+let password=localStorage.getItem("eduPassword") || "espina123";
+
+let darkMode=localStorage.getItem("eduDarkMode")==="true";
+
+let students=loadData("eduStudents",[
+  {name:"Alag",grades:[100,100,100],present:45,absent:2},
+  {name:"Khail",grades:[85,89,91],present:43,absent:4},
+  {name:"Joy",grades:[94,96,93],present:46,absent:1},
+  {name:"Brito",grades:[82,86,84],present:42,absent:5}
+]);
+
+/* Keep Alag's grades at 100 for all three terms. */
+const alag=students.find(s=>s.name.toLowerCase()==="alag");
+if(alag){
+  alag.grades=[100,100,100];
+  saveData("eduStudents",students);
+}
+
+const subjects=[
+  {name:"Mathematics",teacher:"Mr. Sajulga",icon:"📐"},
+  {name:"Science",teacher:"Mr. Kassel",icon:"🔬"},
+  {name:"English",teacher:"Ms. Mertshel",icon:"📖"},
+  {name:"Filipino",teacher:"Ms. Modillas",icon:"📝"},
+  {name:"TLE",teacher:"Ms. Ness",icon:"💻"},
+  {name:"MAPEH",teacher:"Ms. Mante",icon:"🎨"},
+  {name:"Araling Panlipunan",teacher:"Mr. Sapatos",icon:"🌏"}
+];
+
+let currentUser="student";
+
+function saveStudents(){
+  saveData("eduStudents",students);
+}
+
+function average(student){
+  if(!student.grades || !student.grades.length)return 0;
+  return student.grades.reduce((a,b)=>a+Number(b),0)/student.grades.length;
+}
+
+function sortedStudents(){
+  return [...students].sort((a,b)=>average(b)-average(a));
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+/* LOGIN */
+$("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const user=$("username").value.trim();
+  const pass=$("password").value;
+
+  if(user==="Admin" && pass==="admin123"){
+    currentUser="admin";
+  }else if(user.toLowerCase()==="espina" && pass===password){
+    currentUser="student";
+  }else{
+    $("loginError").textContent="Incorrect username or password.";
+    return;
+  }
+
+  $("loginScreen").style.display="none";
+  $("app").style.display="block";
+
+  $("adminNav").style.display=currentUser==="admin"?"block":"none";
+
+  applyDark();
+  updateProfile();
+  renderAll();
+  showPage("dashboard");
+});
+
+function logout(){
+  $("app").style.display="none";
+  $("loginScreen").style.display="flex";
+  $("password").value="";
+  $("loginError").textContent="";
+}
+
+/* NAVIGATION */
+function showPage(page){
+  if(page==="admin" && currentUser!=="admin")return;
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  $(page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+
+  $("pageHeading").textContent=
+    page==="analytics"?"Grade Analytics":
+    page.charAt(0).toUpperCase()+page.slice(1);
+
+  $("sidebar").classList.remove("open");
+
+  renderAll();
+}
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+
+function toggleSidebar(){
+  $("sidebar").classList.toggle("open");
+}
+
+/* DARK MODE */
+function toggleDark(){
+  darkMode=!darkMode;
+  localStorage.setItem("eduDarkMode",darkMode);
+  applyDark();
+}
+
+function applyDark(){
+  document.body.classList.toggle("dark",darkMode);
+}
+
+/* PROFILE */
+function updateProfile(){
+  $("welcomeName").textContent=profile.name;
+  $("headerName").textContent=profile.name+" 👑";
+  $("profileDisplayName").textContent=profile.name+" 👑";
+
+  $("editName").value=profile.name;
+  $("editSection").value=profile.section;
+
+  $("profileAvatar").innerHTML=profile.photo?
+    `<img src="${profile.photo}" alt="Profile picture">`:"👤";
+}
+
+function saveProfile(){
+  profile.name=$("editName").value.trim()||"Espina";
+  profile.section=$("editSection").value.trim()||"Grade 9";
+
+  saveData("eduProfile",profile);
+  updateProfile();
+
+  alert("Profile updated!");
+}
+
+$("photoInput").addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(file.size>1500000){
+    alert("Please choose an image smaller than 1.5 MB.");
+    this.value="";
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    profile.photo=reader.result;
+    saveData("eduProfile",profile);
+    updateProfile();
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function changePassword(){
+  const newPass=$("newPassword").value;
+
+  if(newPass.length<4){
+    alert("Password must be at least 4 characters.");
+    return;
+  }
+
+  password=newPass;
+  localStorage.setItem("eduPassword",password);
+  $("newPassword").value="";
+
+  alert("Password changed!");
+}
+
+/* SUBJECTS */
+function renderSubjects(){
+  const search=($("subjectSearch").value||"").toLowerCase();
+
+  $("subjectList").innerHTML=subjects.filter(s=>
+    s.name.toLowerCase().includes(search)||
+    s.teacher.toLowerCase().includes(search)
+  ).map(s=>`
+    <div class="card subject-card">
+      <div style="font-size:28px">${s.icon}</div>
+      <h3>${s.name}</h3>
+      <p class="muted">${s.teacher}</p>
+      <span class="tag">Grade 9</span>
+    </div>
+  `).join("");
+}
+
+/* ASSIGNMENTS */
+function addAssignment(){
+  const title=$("assignmentTitle").value.trim();
+  const subject=$("assignmentSubject").value.trim();
+  const due=$("assignmentDue").value;
+
+  if(!title||!subject){
+    alert("Enter an assignment title and subject.");
+    return;
+  }
+
+  assignments.push({
+    id:Date.now(),
+    title,
+    subject,
+    due,
+    done:false
+  });
+
+  saveData("eduAssignments",assignments);
+
+  $("assignmentTitle").value="";
+  $("assignmentSubject").value="";
+  $("assignmentDue").value="";
+
+  renderAssignments();
+  renderDashboard();
+}
+
+function toggleAssignment(id){
+  const item=assignments.find(a=>a.id===id);
+  if(item)item.done=!item.done;
+
+  saveData("eduAssignments",assignments);
+  renderAssignments();
+}
+
+function deleteAssignment(id){
+  assignments=assignments.filter(a=>a.id!==id);
+  saveData("eduAssignments",assignments);
+  renderAssignments();
+}
+
+function renderAssignments(){
+  if(!assignments.length){
+    $("assignmentList").innerHTML=
+      '<div class="card muted">No assignments yet. Add one above!</div>';
+  }else{
+    $("assignmentList").innerHTML=assignments.map(a=>`
+      <div class="card" style="margin:10px 0">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div>
+            <h3 style="${a.done?'text-decoration:line-through;opacity:.6':''}">
+              ${escapeHTML(a.title)}
+            </h3>
+            <p class="muted">
+              ${escapeHTML(a.subject)} · Due: ${a.due||"Not set"}
+            </p>
+            <span class="tag">${a.done?"Completed":"Pending"}</span>
+          </div>
+          <div>
+            <button class="small-btn" onclick="toggleAssignment(${a.id})">
+              ${a.done?"Undo":"Done"}
+            </button>
+            <button class="small-btn danger" onclick="deleteAssignment(${a.id})">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  renderDashboard();
+}
+
+/* STUDENTS */
+function renderStudents(){
+  const search=($("studentSearch").value||"").toLowerCase();
+
+  $("studentTable").innerHTML=students.filter(s=>
+    s.name.toLowerCase().includes(search)
+  ).map(s=>`
+    <tr>
+      <td>${escapeHTML(s.name)}</td>
+      <td>${average(s).toFixed(1)}%</td>
+      <td>${s.present} days</td>
+      <td>
+        <button class="small-btn" onclick="viewStudent('${escapeHTML(s.name)}')">
+          View
+        </button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function viewStudent(name){
+  const s=students.find(x=>x.name===name);
+  if(!s)return;
+
+  $("modalStudentName").textContent=s.name;
+
+  $("modalStudentInfo").innerHTML=`
+    <p>Average: <b>${average(s).toFixed(1)}%</b></p>
+    <p>Term 1: ${s.grades[0]}</p>
+    <p>Term 2: ${s.grades[1]}</p>
+    <p>Term 3: ${s.grades[2]}</p>
+    <p>Present: ${s.present} days</p>
+    <p>Absent: ${s.absent} days</p>
+  `;
+
+  $("studentModal").style.display="flex";
+}
+
+function closeModal(){
+  $("studentModal").style.display="none";
+}
+
+/* GRADES */
+function renderGrades(){
+  $("gradesTable").innerHTML=sortedStudents().map(s=>`
+    <tr>
+      <td>${escapeHTML(s.name)}</td>
+      <td>${s.grades[0]}</td>
+      <td>${s.grades[1]}</td>
+      <td>${s.grades[2]}</td>
+      <td><b>${average(s).toFixed(1)}%</b></td>
+    </tr>
+  `).join("");
+}
+
+/* ANALYTICS */
+function renderAnalytics(){
+  const sorted=sortedStudents();
+  const averages=students.map(average);
+
+  const classAvg=averages.length?
+    averages.reduce((a,b)=>a+b,0)/averages.length:0;
+
+  $("classAverage").textContent=classAvg.toFixed(1)+"%";
+
+  $("highestAverage").textContent=averages.length?
+    Math.max(...averages).toFixed(1)+"%":"0%";
+
+  $("lowestAverage").textContent=averages.length?
+    Math.min(...averages).toFixed(1)+"%":"0%";
+
+  $("rankingList").innerHTML=sorted.map((s,i)=>`
+    <div style="margin:15px 0">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <b>${i===0?"👑 ":""}#${i+1} ${escapeHTML(s.name)}</b>
+        <b>${average(s).toFixed(1)}%</b>
+      </div>
+      <div class="progress">
+        <span style="width:${Math.min(100,average(s))}%"></span>
+      </div>
+    </div>
+  `).join("");
+
+  $("subjectAverages").innerHTML=[0,1,2].map(q=>`
+    <p>
+      Term ${q+1}:
+      <b>${
+        students.length?
+        (students.reduce((sum,s)=>sum+Number(s.grades[q]||0),0)/students.length).toFixed(1):
+        "0"
+      }%</b>
+    </p>
+  `).join("");
+}
+
+/* ATTENDANCE */
+function renderAttendance(){
+  $("attendanceTable").innerHTML=students.map(s=>{
+    const total=s.present+s.absent;
+    const rate=total?s.present/total*100:0;
+
+    return `
+      <tr>
+        <td>${escapeHTML(s.name)}</td>
+        <td>${s.present}</td>
+        <td>${s.absent}</td>
+        <td>${rate.toFixed(1)}%</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+/* DASHBOARD */
+function renderDashboard(){
+  $("dashStudents").textContent=students.length;
+  $("dashAssignments").textContent=assignments.length;
+
+  const avg=students.length?
+    students.reduce((sum,s)=>sum+average(s),0)/students.length:0;
+
+  $("dashAverage").textContent=avg.toFixed(1)+"%";
+
+  $("topStudents").innerHTML=sortedStudents().slice(0,3).map((s,i)=>`
+    <p>
+      <b>${i===0?"👑 ":""}${i+1}. ${escapeHTML(s.name)}</b>
+      <span style="float:right">${average(s).toFixed(1)}%</span>
+    </p>
+  `).join("");
+}
+
+/* ADMIN */
+function addStudent(){
+  const name=$("newStudentName").value.trim();
+
+  if(!name){
+    alert("Enter a student name.");
+    return;
+  }
+
+  if(students.some(s=>s.name.toLowerCase()===name.toLowerCase())){
+    alert("That student already exists.");
+    return;
+  }
+
+  students.push({
+    name,
+    grades:[0,0,0],
+    present:0,
+    absent:0
+  });
+
+  saveStudents();
+  $("newStudentName").value="";
+  renderAll();
+
+  alert("Student added!");
+}
+
+function removeStudent(name){
+  if(!confirm("Remove "+name+" from the class?"))return;
+
+  students=students.filter(s=>s.name!==name);
+  saveStudents();
+  renderAll();
+}
+
+function editStudentGrades(name){
+  const s=students.find(x=>x.name===name);
+  if(!s)return;
+
+  const t1=prompt("Term 1 grade for "+name,s.grades[0]);
+  if(t1===null)return;
+
+  const t2=prompt("Term 2 grade for "+name,s.grades[1]);
+  if(t2===null)return;
+
+  const t3=prompt("Term 3 grade for "+name,s.grades[2]);
+  if(t3===null)return;
+
+  const grades=[t1,t2,t3].map(Number);
+
+  if(grades.some(g=>!Number.isFinite(g)||g<0||g>100)){
+    alert("Grades must be numbers from 0 to 100.");
+    return;
+  }
+
+  s.grades=grades;
+  saveStudents();
+  renderAll();
+}
+
+function renderAdmin(){
+  $("adminStudents").textContent=students.length;
+  $("adminAssignments").textContent=assignments.length;
+
+  $("adminStudentList").innerHTML=students.map(s=>`
+    <div class="card" style="margin:10px 0">
+      <b>${escapeHTML(s.name)}</b> — ${average(s).toFixed(1)}%
+
+      <div class="form-row">
+        <button class="small-btn"
+          onclick="editStudentGrades('${escapeHTML(s.name)}')">
+          Edit Grades
+        </button>
+
+        <button class="small-btn danger"
+          onclick="removeStudent('${escapeHTML(s.name)}')">
+          Remove
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+  $("adminAssignmentList").innerHTML=assignments.length?
+    assignments.map(a=>`
+      <p>${escapeHTML(a.title)} — ${a.done?"Completed":"Pending"}</p>
+    `).join("")
+    :'<p class="muted">No assignments yet.</p>';
+}
+
+/* REFRESH ALL PAGES */
+function renderAll(){
+  renderDashboard();
+  renderSubjects();
+  renderAssignments();
+  renderStudents();
+  renderGrades();
+  renderAnalytics();
+  renderAttendance();
+  renderAdmin();
+}
+
+applyDark();
+</script>
+
+</body>
+</html>
